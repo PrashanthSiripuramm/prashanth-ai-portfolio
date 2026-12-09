@@ -8,6 +8,7 @@ Push changes to `main` to run the GitHub Actions workflow in `.github/workflows/
 
 ## Site behavior
 
+- The hero features a layered neural-network visualization with animated signals, a responsive portrait, and resume-grounded portfolio highlights. Animation respects reduced-motion preferences.
 - The portfolio assistant searches the supplied resume and project information locally in the browser. It is not connected to a live LLM.
 - The contact form opens a prefilled email draft; the website does not send or store form submissions.
 - The downloadable resume and profile photo are in `assets/`.

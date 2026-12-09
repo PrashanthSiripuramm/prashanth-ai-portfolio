@@ -11,6 +11,75 @@ const skillGroups = [
   { title: "Developer tools", glyph: "⌘", skills: "Git · Linux · VS Code · PyCharm · Jupyter Notebook · Python tooling" }
 ];
 
+function renderNeuralNetwork() {
+  const linksGroup = document.querySelector("#neural-links");
+  const nodesGroup = document.querySelector("#neural-nodes");
+  const particlesGroup = document.querySelector("#neural-particles");
+  if (!linksGroup || !nodesGroup || !particlesGroup) return;
+
+  const layers = [
+    { x: 520, ys: [160, 270, 380, 490] },
+    { x: 645, ys: [125, 215, 325, 435, 545] },
+    { x: 770, ys: [160, 270, 380, 490] },
+    { x: 895, ys: [215, 325, 435] }
+  ];
+  const signalEdges = new Set([2, 9, 17, 22, 31, 40, 48]);
+  let edgeIndex = 0;
+
+  layers.slice(0, -1).forEach((sourceLayer, layerIndex) => {
+    const targetLayer = layers[layerIndex + 1];
+    sourceLayer.ys.forEach((sourceY) => {
+      targetLayer.ys.forEach((targetY) => {
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        const pathId = `neural-edge-${edgeIndex}`;
+        path.setAttribute("id", pathId);
+        path.setAttribute("d", `M ${sourceLayer.x} ${sourceY} C ${sourceLayer.x + 45} ${sourceY}, ${targetLayer.x - 45} ${targetY}, ${targetLayer.x} ${targetY}`);
+        path.classList.add("neural-link");
+        if (edgeIndex % 7 === 0) path.classList.add("neural-link-traced");
+        linksGroup.append(path);
+
+        if (signalEdges.has(edgeIndex)) {
+          const particle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          const motion = document.createElementNS("http://www.w3.org/2000/svg", "animateMotion");
+          const pathReference = document.createElementNS("http://www.w3.org/2000/svg", "mpath");
+          particle.setAttribute("r", edgeIndex % 2 === 0 ? "2.7" : "2.2");
+          particle.classList.add(edgeIndex % 2 === 0 ? "neural-particle" : "neural-particle-cyan");
+          motion.setAttribute("dur", `${6 + edgeIndex % 4}s`);
+          motion.setAttribute("begin", `-${edgeIndex % 6}s`);
+          motion.setAttribute("repeatCount", "indefinite");
+          pathReference.setAttribute("href", `#${pathId}`);
+          motion.append(pathReference);
+          particle.append(motion);
+          particlesGroup.append(particle);
+        }
+        edgeIndex += 1;
+      });
+    });
+  });
+
+  layers.forEach((layer, layerIndex) => {
+    layer.ys.forEach((y, nodeIndex) => {
+      const halo = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      halo.setAttribute("cx", layer.x);
+      halo.setAttribute("cy", y);
+      halo.setAttribute("r", "9");
+      halo.classList.add("neural-node-halo");
+      nodesGroup.append(halo);
+
+      const node = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      node.setAttribute("cx", layer.x);
+      node.setAttribute("cy", y);
+      node.setAttribute("r", "3.5");
+      node.classList.add("neural-node");
+      if (layerIndex % 2 === 1) node.classList.add("neural-node-cyan");
+      node.style.setProperty("--delay", `${(layerIndex + nodeIndex) * 0.3}s`);
+      nodesGroup.append(node);
+    });
+  });
+}
+
+renderNeuralNetwork();
+
 const projects = [
   {
     id: "matching",

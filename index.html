@@ -32,18 +32,49 @@
 
     <main id="main">
       <section class="hero section-wrap" id="home" aria-labelledby="hero-title">
+        <div class="neural-backdrop" aria-hidden="true">
+          <svg viewBox="0 0 1180 650" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <g class="neural-paths">
+              <path id="neural-track-1" d="M488 146 C576 146 590 85 672 85 S776 154 852 154 S953 93 1067 93"></path>
+              <path id="neural-track-2" d="M465 294 C550 294 578 226 664 226 S760 303 850 303 S962 237 1093 237"></path>
+              <path id="neural-track-3" d="M480 452 C576 452 589 372 674 372 S769 455 861 455 S976 389 1110 389"></path>
+              <path d="M672 85 C657 141 664 175 664 226 M852 154 C849 205 850 253 850 303 M674 372 C675 320 664 277 664 226 M861 455 C856 402 850 353 850 303"></path>
+              <path d="M664 226 C725 184 795 185 852 154 M664 226 C741 269 786 282 850 303 M850 303 C918 337 989 350 1084 337"></path>
+            </g>
+            <g class="neural-nodes">
+              <circle cx="488" cy="146" r="3" style="--delay:0s"></circle>
+              <circle cx="465" cy="294" r="3" style="--delay:.5s"></circle>
+              <circle cx="480" cy="452" r="3" style="--delay:1s"></circle>
+              <circle cx="672" cy="85" r="4" style="--delay:.8s"></circle>
+              <circle cx="664" cy="226" r="5" style="--delay:.2s"></circle>
+              <circle cx="674" cy="372" r="4" style="--delay:1.4s"></circle>
+              <circle cx="852" cy="154" r="4" style="--delay:.6s"></circle>
+              <circle cx="850" cy="303" r="5" style="--delay:1.2s"></circle>
+              <circle cx="861" cy="455" r="4" style="--delay:.3s"></circle>
+              <circle cx="1067" cy="93" r="3" style="--delay:1.6s"></circle>
+              <circle cx="1093" cy="237" r="3" style="--delay:.9s"></circle>
+              <circle cx="1110" cy="389" r="3" style="--delay:1.8s"></circle>
+            </g>
+            <g class="neural-particles">
+              <circle r="3"><animateMotion dur="7.5s" repeatCount="indefinite"><mpath href="#neural-track-1"></mpath></animateMotion></circle>
+              <circle r="2.5"><animateMotion dur="9s" begin="-3s" repeatCount="indefinite"><mpath href="#neural-track-2"></mpath></animateMotion></circle>
+              <circle r="2.5"><animateMotion dur="8.5s" begin="-5s" repeatCount="indefinite"><mpath href="#neural-track-3"></mpath></animateMotion></circle>
+            </g>
+          </svg>
+        </div>
         <div class="hero-copy reveal">
           <p class="eyebrow"><span class="eyebrow-line"></span> AI ENGINEERING · SYSTEMS · DELIVERY</p>
           <p class="hero-kicker">Generative AI Engineer <span>/</span> Hyderabad, India</p>
-          <h1 id="hero-title">Building useful AI,<br><em>from idea to system.</em></h1>
-          <p class="hero-intro">I design and develop production-grade Generative AI systems, LLM applications, and end-to-end machine learning pipelines — connecting thoughtful model work with reliable software engineering.</p>
+          <h1 class="hero-name" id="hero-title"><span>PRASHANTH</span><em>SIRIPURAM</em></h1>
+          <p class="hero-tagline"><span>Engineering</span><strong>production GenAI,<br>multi-agent systems &amp;<br>intelligent workflows.</strong></p>
+          <p class="hero-intro">Generative AI Engineer with 1+ years of professional experience designing, developing, and deploying production-grade Generative AI systems, Large Language Models, and end-to-end machine learning pipelines.</p>
           <div class="keyword-list" aria-label="Areas of focus">
             <span>Generative AI</span><span>Agentic systems</span><span>ML engineering</span><span>Workflow automation</span>
           </div>
           <div class="hero-actions">
-            <a class="button button-primary" href="#projects">Explore projects <span aria-hidden="true">↘</span></a>
-            <a class="button button-secondary" href="assets/prashanth-resume.pdf" target="_blank" rel="noopener">View resume <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="#contact">Get in touch <span aria-hidden="true">→</span></a>
+            <a class="button button-primary" href="#projects">View work <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#contact">Contact me</a>
+            <a class="text-link resume-link" href="assets/prashanth-resume.pdf" target="_blank" rel="noopener"><span aria-hidden="true">↓</span> Download CV (PDF)</a>
           </div>
           <div class="hero-footer">
             <span class="scroll-cue"><span></span> Scroll to explore</span>
@@ -55,13 +86,10 @@
         </div>
         <div class="hero-visual reveal">
           <div class="portrait-frame">
-            <div class="portrait-topline"><span>PROFILE / 01</span><span>AI ENGINEERING</span></div>
             <img src="assets/prashanth-profile.jpg" alt="Portrait of Siripuram Prashanth" width="1254" height="1254">
-            <span class="portrait-coordinate" aria-hidden="true">17° 23' N&nbsp; / &nbsp;78° 29' E</span>
-            <span class="portrait-outline" aria-hidden="true"></span>
           </div>
-          <div class="orbit-note orbit-note-top"><span class="orbit-dot"></span><span>LLMs<br><small>Language systems</small></span></div>
-          <div class="orbit-note orbit-note-bottom"><span class="orbit-dot"></span><span>ML<br><small>Applied intelligence</small></span></div>
+          <div class="orbit-note orbit-note-top"><span class="orbit-dot"></span><span>AGENTIC AI<br><small>Multi-agent systems</small></span></div>
+          <div class="orbit-note orbit-note-bottom"><span class="orbit-dot"></span><span>RAG / SEARCH<br><small>Semantic retrieval</small></span></div>
           <div class="hero-index">01 <span>/</span> 06</div>
         </div>
       </section>

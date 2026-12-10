@@ -2,6 +2,8 @@
 
 Responsive React + TypeScript portfolio with interactive project architecture diagrams.
 
+The hero presents the supplied professional portrait by itself, without overlay labels or captions.
+
 ## Run locally
 
 ```sh

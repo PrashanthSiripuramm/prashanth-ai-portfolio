@@ -423,6 +423,7 @@ a:hover .arrow-diagonal {
   box-shadow:
     0 18px 60px rgba(0, 0, 0, 0.38),
     0 0 36px rgba(82, 177, 219, 0.09);
+  transform: scale(1.2);
   transition:
     transform 350ms ease,
     border-color 350ms ease,
@@ -442,7 +443,7 @@ a:hover .arrow-diagonal {
 }
 
 .portrait-frame:hover {
-  transform: translateY(-3px);
+  transform: translateY(-3px) scale(1.2);
   border-color: rgba(130, 215, 245, 0.82);
   box-shadow:
     0 22px 65px rgba(0, 0, 0, 0.42),

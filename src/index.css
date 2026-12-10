@@ -412,12 +412,12 @@ a:hover .arrow-diagonal {
 }
 
 .portrait-frame {
-  width: min(390px, 88%);
-  aspect-ratio: 1;
+  width: min(340px, 88%);
+  aspect-ratio: 4 / 5;
   margin: 0;
   overflow: hidden;
   border: 1px solid rgba(125, 194, 225, 0.45);
-  border-radius: 50%;
+  border-radius: 12px;
   background: #10151d;
   box-shadow:
     0 18px 60px rgba(0, 0, 0, 0.38),
@@ -443,12 +443,12 @@ a:hover .arrow-diagonal {
   object-fit: cover;
   object-position: 50% 75%;
   filter: saturate(0.82) contrast(1.05) brightness(0.97);
-  transform: scale(2) translateX(-15%);
+  transform: scale(2) translate(-15%, -6%);
   transition: transform 450ms cubic-bezier(0.2, 0.7, 0.25, 1);
 }
 
 .portrait-frame:hover .portrait-image {
-  transform: scale(2.05) translateX(-15%);
+  transform: scale(2.05) translate(-15%, -6%);
 }
 
 .hero-bottom {
@@ -549,12 +549,13 @@ a:hover .arrow-diagonal {
   aspect-ratio: 1;
   overflow: hidden;
   border: 1px solid rgba(125, 194, 225, 0.52);
-  border-radius: 50%;
+  border-radius: 10px;
   background: #10151d;
   box-shadow: 0 0 20px rgba(82, 177, 219, 0.12);
 }
 
 .about-portrait-frame .portrait-image {
+  object-position: center;
   transform: scale(2) translateX(-15%);
 }
 
@@ -1761,7 +1762,7 @@ a:hover .arrow-diagonal {
   }
 
   .hero-visual {
-    height: 420px;
+    height: 450px;
   }
 
   .portrait-frame {
@@ -1893,7 +1894,7 @@ a:hover .arrow-diagonal {
   }
 
   .hero-visual {
-    height: 360px;
+    height: 420px;
     margin-top: 12px;
   }
 

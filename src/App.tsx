@@ -209,43 +209,6 @@ function WorkflowDiagram({ project }: { project: Project }) {
   );
 }
 
-function DecorativeNetwork() {
-  return (
-    <svg className="network-art" viewBox="0 0 560 480" fill="none" aria-hidden="true">
-      <g className="network-lines">
-        <path d="M14 237h84l60-82 68 48 78-95 75 78 90-36 75 53" />
-        <path d="M98 237l70 81 58-115 79 92 77-109 92 132 75-105" />
-        <path d="M158 155l11 163m57-115 12 115m66-210 1 187m76-109-1 116m91-152 1 145" />
-        <path d="M168 318l195-132 83 92 75-105" />
-      </g>
-      <g className="network-points">
-        {[
-          [98, 237],
-          [158, 155],
-          [168, 318],
-          [226, 203],
-          [238, 318],
-          [304, 108],
-          [305, 295],
-          [382, 186],
-          [381, 302],
-          [472, 150],
-          [473, 282],
-          [548, 203],
-        ].map(([cx, cy], index) => (
-          <circle key={index} cx={cx} cy={cy} r={index % 3 === 0 ? 5 : 3} />
-        ))}
-      </g>
-      <circle className="network-orbit" cx="304" cy="108" r="24" />
-      <circle className="network-orbit network-orbit-2" cx="472" cy="150" r="35" />
-      <text x="14" y="221">INPUT</text>
-      <text x="270" y="76">AGENTIC REASONING</text>
-      <text x="405" y="112">TRANSFORMER</text>
-      <text x="398" y="338">RECONCILIATION</text>
-    </svg>
-  );
-}
-
 function App() {
   const [activeSection, setActiveSection] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -377,35 +340,13 @@ function App() {
           </div>
 
           <div className="hero-visual">
-            <DecorativeNetwork />
-            <div className="portrait-orbit orbit-one" />
-            <div className="portrait-orbit orbit-two" />
-            <div className="portrait-frame">
-              <div className="portrait-topline">
-                <span>AI ENGINEER</span>
-                <span>HYDERABAD · IN</span>
-              </div>
+            <figure className="portrait-frame">
               <img
                 src="./assets/prashanth-profile.jpg"
                 alt="Portrait of Siripuram Prashanth"
                 fetchPriority="high"
               />
-              <div className="portrait-caption">
-                <span className="portrait-caption-mark">P.</span>
-                <span>
-                  <strong>Siripuram Prashanth</strong>
-                  <small>GenAI · LLMs · Intelligent workflows</small>
-                </span>
-              </div>
-            </div>
-            <div className="visual-note visual-note-top">
-              <span>01</span> SYSTEMS THAT THINK
-            </div>
-            <div className="visual-note visual-note-bottom">
-              <span className="note-dash" /> DESIGNED FOR THE REAL WORLD
-            </div>
-            <div className="floating-token token-one">RAG</div>
-            <div className="floating-token token-two">AGENTS</div>
+            </figure>
           </div>
 
           <div className="hero-bottom">

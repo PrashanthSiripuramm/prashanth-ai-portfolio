@@ -403,232 +403,32 @@ a:hover .arrow-diagonal {
 
 .hero-visual {
   position: relative;
+  display: flex;
   min-width: 0;
+  align-items: center;
+  justify-content: center;
   height: 520px;
   animation: rise-in 950ms 100ms both;
 }
 
-.network-art {
-  position: absolute;
-  top: 7%;
-  right: -9%;
-  width: 112%;
-  height: 85%;
-  overflow: visible;
-  opacity: 0.53;
-}
-
-.network-lines path {
-  stroke: rgba(215, 168, 111, 0.29);
-  stroke-width: 0.8;
-  stroke-dasharray: 4 6;
-  animation: network-flow 16s linear infinite;
-}
-
-.network-points circle {
-  fill: #d3a66f;
-  filter: drop-shadow(0 0 5px rgba(215, 168, 111, 0.85));
-  animation: point-pulse 3s ease-in-out infinite alternate;
-}
-
-.network-points circle:nth-child(3n) {
-  animation-delay: 900ms;
-}
-
-.network-points circle:nth-child(2n) {
-  animation-delay: 1.7s;
-}
-
-.network-orbit {
-  stroke: rgba(215, 168, 111, 0.5);
-  stroke-width: 0.7;
-  stroke-dasharray: 3 5;
-  transform-origin: 304px 108px;
-  animation: orbit 25s linear infinite;
-}
-
-.network-orbit-2 {
-  transform-origin: 472px 150px;
-  animation-direction: reverse;
-}
-
-.network-art text {
-  fill: rgba(218, 180, 134, 0.7);
-  font-family: var(--mono);
-  font-size: 7px;
-  letter-spacing: 0.08em;
-}
-
 .portrait-frame {
-  position: absolute;
-  z-index: 1;
-  right: 10%;
-  bottom: 1%;
-  width: min(315px, 70%);
-  height: 435px;
-  padding: 12px;
-  border: 1px solid rgba(224, 185, 133, 0.42);
-  background:
-    linear-gradient(160deg, rgba(215, 168, 111, 0.12), transparent 31%),
-    rgba(10, 13, 19, 0.8);
+  width: min(390px, 88%);
+  aspect-ratio: 1;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(224, 185, 133, 0.48);
+  background: #10151d;
   box-shadow:
-    0 0 0 8px rgba(215, 168, 111, 0.025),
-    0 24px 90px rgba(0, 0, 0, 0.55),
-    0 0 62px rgba(215, 168, 111, 0.11);
-}
-
-.portrait-frame::after {
-  position: absolute;
-  z-index: 3;
-  top: -1px;
-  left: 22%;
-  width: 52%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent-soft), transparent);
-  content: "";
-  box-shadow: 0 0 14px rgba(215, 168, 111, 0.9);
-  animation: light-travel 6s ease-in-out infinite;
-}
-
-.portrait-topline {
-  position: absolute;
-  z-index: 3;
-  top: 23px;
-  right: 24px;
-  left: 24px;
-  display: flex;
-  justify-content: space-between;
-  color: rgba(248, 227, 200, 0.8);
-  font-family: var(--mono);
-  font-size: 7px;
-  letter-spacing: 0.12em;
+    0 18px 60px rgba(0, 0, 0, 0.38),
+    0 0 36px rgba(215, 168, 111, 0.08);
 }
 
 .portrait-frame img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 23%;
-  filter: saturate(0.82) contrast(1.05);
-}
-
-.portrait-caption {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  left: 12px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 15px;
-  background: linear-gradient(90deg, rgba(8, 10, 14, 0.95), rgba(8, 10, 14, 0.67));
-  backdrop-filter: blur(8px);
-}
-
-.portrait-caption-mark {
-  color: var(--accent-soft);
-  font-family: var(--serif);
-  font-size: 25px;
-}
-
-.portrait-caption strong,
-.portrait-caption small {
-  display: block;
-}
-
-.portrait-caption strong {
-  font-size: 11px;
-  font-weight: 500;
-}
-
-.portrait-caption small {
-  margin-top: 5px;
-  color: #9c9da1;
-  font-family: var(--mono);
-  font-size: 7px;
-}
-
-.portrait-orbit {
-  position: absolute;
-  border: 1px solid rgba(215, 168, 111, 0.22);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.orbit-one {
-  top: 2%;
-  right: 4%;
-  width: 376px;
-  height: 376px;
-  animation: orbit 35s linear infinite;
-}
-
-.orbit-two {
-  right: 0;
-  bottom: 4%;
-  width: 340px;
-  height: 340px;
-  border-style: dashed;
-  opacity: 0.55;
-  animation: orbit 44s linear infinite reverse;
-}
-
-.visual-note {
-  position: absolute;
-  z-index: 2;
-  color: rgba(232, 213, 187, 0.64);
-  font-family: var(--mono);
-  font-size: 7px;
-  letter-spacing: 0.13em;
-}
-
-.visual-note span {
-  margin-right: 7px;
-  color: var(--accent);
-}
-
-.visual-note-top {
-  top: 11%;
-  right: 3%;
-}
-
-.visual-note-bottom {
-  right: 4%;
-  bottom: 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.note-dash {
-  width: 19px;
-  height: 1px;
-  background: var(--accent);
-}
-
-.floating-token {
-  position: absolute;
-  z-index: 2;
-  padding: 8px 10px;
-  border: 1px solid rgba(215, 168, 111, 0.25);
-  background: rgba(10, 13, 19, 0.78);
-  color: #dfc5a5;
-  font-family: var(--mono);
-  font-size: 8px;
-  letter-spacing: 0.08em;
-  backdrop-filter: blur(8px);
-  animation: float 6s ease-in-out infinite;
-}
-
-.token-one {
-  top: 30%;
-  left: -1%;
-}
-
-.token-two {
-  right: 2%;
-  bottom: 33%;
-  animation-delay: -2s;
+  object-position: center;
 }
 
 .hero-bottom {
@@ -1771,49 +1571,6 @@ a:hover .arrow-diagonal {
   }
 }
 
-@keyframes point-pulse {
-  from {
-    opacity: 0.48;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes network-flow {
-  to {
-    stroke-dashoffset: -100;
-  }
-}
-
-@keyframes orbit {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes light-travel {
-  0%,
-  100% {
-    transform: translateX(-45%);
-    opacity: 0.35;
-  }
-  50% {
-    transform: translateX(50%);
-    opacity: 1;
-  }
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
 @keyframes line-grow {
   from {
     transform: scaleY(0);
@@ -1874,15 +1631,7 @@ a:hover .arrow-diagonal {
   }
 
   .portrait-frame {
-    right: 5%;
-    width: 285px;
-    height: 402px;
-  }
-
-  .orbit-one {
-    right: 0;
-    width: 330px;
-    height: 330px;
+    width: min(360px, 88%);
   }
 
   .site-footer {
@@ -1974,27 +1723,7 @@ a:hover .arrow-diagonal {
   }
 
   .portrait-frame {
-    right: 0;
-    width: min(260px, 84%);
-    height: 375px;
-  }
-
-  .orbit-one {
-    width: 290px;
-    height: 290px;
-  }
-
-  .orbit-two {
-    width: 275px;
-    height: 275px;
-  }
-
-  .visual-note-top {
-    right: 0;
-  }
-
-  .token-one {
-    left: -5%;
+    width: min(340px, 88%);
   }
 
   .hero-bottom {
@@ -2114,59 +1843,12 @@ a:hover .arrow-diagonal {
   }
 
   .hero-visual {
-    height: 410px;
+    height: 360px;
     margin-top: 12px;
   }
 
-  .network-art {
-    top: 2%;
-    right: -14%;
-    width: 120%;
-    height: 92%;
-  }
-
   .portrait-frame {
-    right: 50%;
-    bottom: 1%;
-    width: min(280px, 76%);
-    height: 365px;
-    transform: translateX(50%);
-  }
-
-  .portrait-orbit.orbit-one {
-    top: 2%;
-    right: 50%;
-    width: 310px;
-    height: 310px;
-    transform: translateX(50%);
-  }
-
-  .portrait-orbit.orbit-two {
-    right: 50%;
-    width: 275px;
-    height: 275px;
-    transform: translateX(50%);
-  }
-
-  .visual-note-top {
-    top: 6%;
-    right: 0;
-  }
-
-  .visual-note-bottom {
-    right: 0;
-    bottom: 0;
-    font-size: 6px;
-  }
-
-  .token-one {
-    top: 33%;
-    left: 0;
-  }
-
-  .token-two {
-    right: 0;
-    bottom: 35%;
+    width: min(330px, 88%);
   }
 
   .hero-bottom {

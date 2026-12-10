@@ -342,7 +342,8 @@ function App() {
           <div className="hero-visual">
             <figure className="portrait-frame">
               <img
-                src="./assets/prashanth-profile.jpg"
+                className="portrait-image"
+                src="./assets/prashanth-profile.jpeg"
                 alt="Portrait of Siripuram Prashanth"
                 fetchPriority="high"
               />
@@ -365,11 +366,23 @@ function App() {
             />
             <div className="about-layout">
               <div className="about-copy reveal">
-                <span className="quote-mark">“</span>
-                <p className="about-lead">
-                  I build AI systems that connect language models, thoughtful engineering, and
-                  real-world business problems.
-                </p>
+                <div className="about-lead-row">
+                  <div className="about-portrait-frame">
+                    <img
+                      className="portrait-image"
+                      src="./assets/prashanth-profile.jpeg"
+                      alt="Portrait of Siripuram Prashanth"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div>
+                    <span className="quote-mark">“</span>
+                    <p className="about-lead">
+                      I build AI systems that connect language models, thoughtful engineering, and
+                      real-world business problems.
+                    </p>
+                  </div>
+                </div>
                 <p>
                   As a Generative AI Engineer with 1+ years of professional experience, I design,
                   develop, and deploy LLM applications and end-to-end machine learning pipelines.

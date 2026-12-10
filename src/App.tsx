@@ -343,7 +343,7 @@ function App() {
             <figure className="portrait-frame">
               <img
                 className="portrait-image"
-                src="./assets/prashanth-profile.jpeg"
+                src="./assets/prashanth-profile-formal.jpg"
                 alt="Portrait of Siripuram Prashanth"
                 fetchPriority="high"
               />
@@ -370,7 +370,7 @@ function App() {
                   <div className="about-portrait-frame">
                     <img
                       className="portrait-image"
-                      src="./assets/prashanth-profile.jpeg"
+                      src="./assets/prashanth-profile-formal.jpg"
                       alt="Portrait of Siripuram Prashanth"
                       loading="lazy"
                     />

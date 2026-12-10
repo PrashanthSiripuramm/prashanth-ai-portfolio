@@ -57,6 +57,9 @@ function WorkflowDiagram({ project }: { project: Project }) {
   const [playing, setPlaying] = useState(true);
   const [replayKey, setReplayKey] = useState(0);
   const nodeById = new Map(project.nodes.map((node) => [node.id, node]));
+  const nodeWidth = 174;
+  const nodeHeight = 60;
+  const flowPeriod = project.nodes.length * 0.9;
 
   function onNodeKeyDown(event: KeyboardEvent<SVGGElement>, node: WorkflowNode) {
     if (event.key === "Enter" || event.key === " ") {
@@ -101,7 +104,8 @@ function WorkflowDiagram({ project }: { project: Project }) {
         <svg
           key={replayKey}
           className="workflow-svg"
-          viewBox="0 0 930 450"
+          viewBox="0 0 800 340"
+          data-tone={project.number}
           role="group"
           aria-label={`Interactive architecture for ${project.title}`}
           data-playing={playing}
@@ -127,10 +131,10 @@ function WorkflowDiagram({ project }: { project: Project }) {
             if (!from || !to) return null;
 
             const movingRight = to.x > from.x;
-            const startX = from.x + (movingRight ? 190 : 0);
-            const endX = to.x + (movingRight ? 0 : 190);
-            const startY = from.y + 36;
-            const endY = to.y + 36;
+            const startX = from.x + (movingRight ? nodeWidth : 0);
+            const endX = to.x + (movingRight ? 0 : nodeWidth);
+            const startY = from.y + nodeHeight / 2;
+            const endY = to.y + nodeHeight / 2;
             const controlX = (startX + endX) / 2;
             const path = `M ${startX} ${startY} C ${controlX} ${startY}, ${controlX} ${endY}, ${endX} ${endY}`;
 
@@ -144,6 +148,7 @@ function WorkflowDiagram({ project }: { project: Project }) {
                   style={{
                     stroke: `url(#flow-${project.number})`,
                     animationDelay: `${index * 0.22}s`,
+                    animationDuration: `${4.8 + (index % 3) * 0.4}s`,
                   }}
                 />
                 <circle
@@ -155,6 +160,7 @@ function WorkflowDiagram({ project }: { project: Project }) {
                   style={{
                     offsetPath: `path('${path}')`,
                     animationDelay: `${index * 0.3}s`,
+                    animationDuration: `${4.8 + (index % 3) * 0.4}s`,
                   }}
                 />
               </g>
@@ -172,17 +178,20 @@ function WorkflowDiagram({ project }: { project: Project }) {
               aria-pressed={selected.id === node.id}
               onClick={() => setSelected(node)}
               onKeyDown={(event) => onNodeKeyDown(event, node)}
-              style={{ animationDelay: `${index * 0.18}s` }}
+              style={{
+                animationDelay: `${index * 0.9}s`,
+                animationDuration: `${flowPeriod}s`,
+              }}
             >
-              <rect className="node-card" width="190" height="72" rx="8" />
-              <circle className="node-dot" cx="15" cy="17" r="3" />
-              <text className="node-title" x="27" y="23">
+              <rect className="node-card" width={nodeWidth} height={nodeHeight} rx="7" />
+              <circle className="node-dot" cx="13" cy="15" r="3" />
+              <text className="node-title" x="24" y="21">
                 {node.title}
               </text>
-              <text className="node-subtitle" x="14" y="48">
+              <text className="node-subtitle" x="12" y="42">
                 {node.subtitle}
               </text>
-              <path className="node-indicator" d="M170 58h8" />
+              <path className="node-indicator" d="M154 49h8" />
             </g>
           ))}
         </svg>

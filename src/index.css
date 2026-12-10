@@ -1043,12 +1043,12 @@ a:hover .arrow-diagonal {
 .project-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 22px;
+  gap: 16px;
 }
 
 .project-card {
   min-width: 0;
-  padding: clamp(19px, 3.2vw, 36px);
+  padding: clamp(16px, 2.4vw, 27px);
   border: 1px solid var(--line);
   background: linear-gradient(145deg, rgba(18, 22, 30, 0.91), rgba(11, 14, 20, 0.95));
 }
@@ -1102,7 +1102,7 @@ a:hover .arrow-diagonal {
 
 .project-summary {
   max-width: 800px;
-  margin: 19px 0 25px 59px;
+  margin: 16px 0 19px 59px;
   color: #a5a8af;
   font-size: 11px;
   line-height: 1.8;
@@ -1110,6 +1110,7 @@ a:hover .arrow-diagonal {
 
 .workflow-shell {
   overflow: hidden;
+  min-width: 0;
   border: 1px solid rgba(232, 232, 227, 0.1);
   background:
     radial-gradient(ellipse at 55% 40%, rgba(215, 168, 111, 0.04), transparent 50%),
@@ -1118,7 +1119,7 @@ a:hover .arrow-diagonal {
 
 .workflow-topline {
   display: flex;
-  min-height: 49px;
+  min-height: 43px;
   align-items: center;
   justify-content: space-between;
   padding: 0 17px;
@@ -1184,10 +1185,19 @@ a:hover .arrow-diagonal {
 .workflow-svg {
   display: block;
   width: 100%;
-  min-width: 830px;
-  height: auto;
-  min-height: 400px;
-  padding: 4px 0 0;
+  min-width: 760px;
+  height: 340px;
+  padding: 0;
+}
+
+.workflow-svg[data-tone="02"] {
+  --accent: #73cbd2;
+  --accent-soft: #c1f1ef;
+}
+
+.workflow-svg[data-tone="03"] {
+  --accent: #ad98ef;
+  --accent-soft: #d3c7ff;
 }
 
 .edge-track,
@@ -1255,14 +1265,14 @@ a:hover .arrow-diagonal {
 .node-title {
   fill: #e3e1dd;
   font-family: "DM Sans", sans-serif;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
 }
 
 .node-subtitle {
   fill: #90949c;
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 7px;
 }
 
 .node-indicator {
@@ -1278,7 +1288,7 @@ a:hover .arrow-diagonal {
 .node-detail {
   position: relative;
   display: grid;
-  min-height: 75px;
+  min-height: 64px;
   grid-template-columns: 130px 1fr 8px;
   align-items: center;
   gap: 15px;
@@ -1321,8 +1331,8 @@ a:hover .arrow-diagonal {
   display: grid;
   min-width: 0;
   grid-template-columns: 1.3fr 0.8fr;
-  gap: 36px;
-  padding: 25px 0 0;
+  gap: 26px;
+  padding: 19px 0 0;
 }
 
 .project-footer > * {
@@ -2338,8 +2348,8 @@ a:hover .arrow-diagonal {
   }
 
   .workflow-svg {
-    min-width: 850px;
-    min-height: 400px;
+    min-width: 760px;
+    height: 340px;
   }
 
   .diagram-scroll::after {

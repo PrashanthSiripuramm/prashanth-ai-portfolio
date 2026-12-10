@@ -2,7 +2,7 @@
 
 Responsive React + TypeScript portfolio with interactive project architecture diagrams.
 
-The supplied professional portrait appears in the text-free hero frame and is reused in the About section with a responsive crop and subtle cyan treatment.
+The supplied portrait appears in the text-free hero frame and is reused in the About section with a responsive crop and subtle cyan treatment.
 
 ## Run locally
 
